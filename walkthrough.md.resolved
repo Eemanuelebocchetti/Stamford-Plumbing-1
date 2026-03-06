@@ -1,20 +1,20 @@
-# Verification Walkthrough: Vercel Readiness
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-## What was checked:
-1. **Build and Compilation**: The Vite build pipeline (`npm run build`) and TypeScript type checker (`npm run lint` with `tsc`) both executed flawlessly without any syntax or logic errors.
-2. **Runtime Verification**: The React development server (`npm run dev`) ran flawlessly. A browser subagent visually verified `http://localhost:3000` to confirm that the app renders properly without any hidden runtime errors or Vite error overlays.
-3. **Core Files**: [src/App.tsx](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/src/App.tsx), [vite.config.ts](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/vite.config.ts), and [index.css](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/src/index.css) are correctly structured and configured for React, Motion (v12), and Tailwind CSS v4.
+# Run and deploy your AI Studio app
 
-## Changes Made:
-The project's codebase had no active bugs to fix out-of-the-box. However, the [package.json](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/package.json) included several large backend dependencies (`express`, `better-sqlite3`, `dotenv`, `@google/genai`) that were completely unused by the frontend code.
+This contains everything you need to run your app locally.
 
-I **removed these unused backend dependencies** from [package.json](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/package.json). 
-- **Reason:** Vercel automatically runs `npm install` on deployment. Native packages like `better-sqlite3` often fail to build on serverless environments if not explicitly configured, and they significantly slow down the deployment process. Removing them guarantees a clean, fast, and reliable deployment on Vercel.
+View your app in AI Studio: https://ai.studio/apps/26e4647d-60ca-4d58-b5ab-d3ec660db40e
 
-## Validation Results:
-- The codebase is clean.
-- The [package-lock.json](file:///c:/Users/Utente/Downloads/stamford-bathrooms-and-plumbing/package-lock.json) has been updated to reflect the removed bloat.
-- **You are 100% ready to deploy this directly to Vercel!**
+## Run Locally
 
-### Visual Verification
-![Application screenshot](/C:/Users/Utente/.gemini/antigravity/brain/6b2b51e1-acc7-448a-9e05-1bdfc04ad2a5/page_bottom_check_1772797894868.png)
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
